@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حلول الواجب – المعادلات التفاضلية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #fdfaf4;
+    --gold: #c9962a;
+    --gold-light: #f0d080;
+    --red: #b03030;
+    --blue: #1e4080;
+    --green: #1a6040;
+    --teal: #1a7060;
+    --rule: #c9962a44;
+    --shadow: rgba(26,26,46,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Amiri', serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* Decorative paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(100,140,200,0.07) 27px,
+        rgba(100,140,200,0.07) 28px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ── HEADER ── */
+  .cover {
+    text-align: center;
+    border: 3px double var(--gold);
+    border-radius: 4px;
+    padding: 36px 28px 28px;
+    margin-bottom: 44px;
+    background: linear-gradient(160deg, #fff9ec 0%, #fdfaf4 60%);
+    box-shadow: 0 6px 32px var(--shadow), inset 0 0 0 1px #f0d08044;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '✦';
+    position: absolute;
+    font-size: 200px;
+    color: var(--gold-light);
+    opacity: 0.13;
+    top: -50px; left: -40px;
+    pointer-events: none;
+  }
+  .cover::after {
+    content: '✦';
+    position: absolute;
+    font-size: 200px;
+    color: var(--gold-light);
+    opacity: 0.13;
+    bottom: -60px; right: -40px;
+    pointer-events: none;
+  }
+  .cover-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .cover h1 {
+    font-family: 'Amiri', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .cover h2 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: #555;
+    margin-bottom: 20px;
+  }
+  .cover-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 18px auto;
+    width: 60%;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    font-size: 13px;
+    color: #666;
+  }
+  .cover-meta span { font-weight: 600; color: var(--ink); }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 50px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section-tag {
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .section-tag.blue { background: var(--blue); }
+  .section-tag.red  { background: var(--red); }
+  .section-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: #fff;
+    border: 1px solid #e8dfc8;
+    border-radius: 6px;
+    margin-bottom: 32px;
+    box-shadow: 0 3px 16px var(--shadow);
+    overflow: hidden;
+  }
+  .q-header {
+    background: linear-gradient(135deg, var(--ink) 0%, #2a2a4e 100%);
+    color: #fff;
+    padding: 14px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .q-num {
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 15px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #aab;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .q-equation {
+    font-family: 'Courier Prime', monospace;
+    font-size: 17px;
+    color: #fff;
+    line-height: 1.6;
+  }
+  .q-body { padding: 22px 24px; }
+
+  /* ── STEP ── */
+  .step {
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 14px;
+  }
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content {}
+  .step-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .step-text {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #333;
+  }
+
+  /* math blocks */
+  .math-block {
+    background: #f5f0e8;
+    border-right: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 10px 16px;
+    margin: 8px 0;
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+    direction: ltr;
+    text-align: left;
+  }
+  .math-block.final {
+    background: linear-gradient(135deg, #e8f4e8 0%, #f0f8f0 100%);
+    border-right-color: var(--green);
+    border: 1px solid #a8d8a8;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  /* source badge */
+  .src {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff8e8;
+    border: 1px solid #e0c870;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #7a5a00;
+    margin-top: 6px;
+    direction: rtl;
+  }
+  .src::before { content: '📖'; font-size: 11px; }
+
+  /* answer box */
+  .answer-box {
+    background: linear-gradient(135deg, #e8f4e8 0%, #d4ecd4 100%);
+    border: 2px solid var(--green);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+  .answer-box-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .answer-box .math-block {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* note */
+  .note {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #856404;
+    margin: 8px 0;
+  }
+  .note::before { content: '⚠ '; font-weight: 700; }
+
+  hr.divider {
+    border: none;
+    border-top: 1px dashed #c9962a55;
+    margin: 20px 0;
+  }
+
+  /* form table for Q(B) */
+  .form-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 10px 0;
+    direction: ltr;
+  }
+  .form-table th {
+    background: var(--ink);
+    color: #fff;
+    padding: 8px 12px;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+  }
+  .form-table td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    background: #fafafa;
+  }
+  .form-table tr:nth-child(even) td { background: #f0f0f0; }
+  .form-table tr.active td { background: #fffbe6; font-weight: 700; }
+
+  /* footer */
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 2px solid var(--rule);
+    font-size: 13px;
+    color: #888;
+  }
+
+  @media print {
+    body { background: white; }
+    body::before { display: none; }
+    .q-card { break-inside: avoid; }
+    .page-wrapper { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-badge">حل نموذجي موثق</div>
+    <h1>الواجب – المعادلات التفاضلية</h1>
+    <h2>Differential Equations — Assignment Solution</h2>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      المصادر: <span>Lec 8 · Lec 9 · Lec 10 (Part 1 & 2)</span>
+      &nbsp;|&nbsp;
+      المادة: <span>ODE – 2nd Order & 1st Order</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       PART A
+  ═══════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag blue">(A)</div>
+      <div class="section-line"></div>
+      <div class="section-title">إيجاد الحل العام – Find the General Solution</div>
+    </div>
+
+    <!-- ─── Q A.1 ─────────────────────────────────── -->
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">1</div>
+        <div>
+          <div class="q-label">نص السؤال</div>
+          <div class="q-equation">y″ − 9y = 4 cosh 2x</div>
+        </div>
+      </div>
+      <div class="q-body">
+
+        <div class="step">
+          <div class="step-dot">①</div>
+          <div class="step-content">
+            <div class="step-title">نوع المعادلة &amp; الخطوة الأولى</div>
+            <div class="step-text">
+              معادلة تفاضلية من الرتبة الثانية غير متجانسة بمعاملات ثابتة.
+              الخطوة الأولى هي إيجاد <strong>الحل التكميلي y<sub>c</sub></strong> من المعادلة المتجانسة y″ − 9y = 0.
+            </div>
+            <div class="src">Lec 9 – قسم 2nd Order Differential Equations</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">②</div>
+          <div class="step-content">
+            <div class="step-title">المعادلة المتجانسة → المعادلة المميزة</div>
+            <div class="step-text">نضع y = eᵐˣ  ⟹  المعادلة المميزة:</div>
+            <div class="math-block">
+              m² − 9 = 0<br>
+              (m − 3)(m + 3) = 0<br>
+              m₁ = 3,   m₂ = −3   ← جذران حقيقيان مختلفان
+            </div>
+            <div class="step-text">الحل التكميلي (حسب الجدول في المحاضرة: جذران حقيقيان مختلفان → y<sub>c</sub> = C₁eᵐ¹ˣ + C₂eᵐ²ˣ):</div>
+            <div class="math-block">y_c = C₁e³ˣ + C₂e⁻³ˣ</div>
+            <div class="src">Lec 9 – 2nd Order ODE، شرط m₁ ≠ m₂ (حقيقيان)</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">③</div>
+          <div class="step-content">
+            <div class="step-title">الحل الخاص y<sub>p</sub> – طريقة المعاملات غير المحددة</div>
+            <div class="step-text">
+              نكتب cosh 2x بصورتها الأسية: <br>
+              4 cosh 2x = 4 · (e²ˣ + e⁻²ˣ)/2 = 2e²ˣ + 2e⁻²ˣ
+            </div>
+            <div class="note">قيم ±2 ليست جذوراً للمعادلة المميزة، إذن لا نضرب في x.</div>
+            <div class="step-text">نفترض y<sub>p</sub> من الجدول (f(x) من نوع eᵃˣ لكل حد):</div>
+            <div class="math-block">y_p = Ae²ˣ + Be⁻²ˣ</div>
+            <div class="step-text">نشتق ونعوض في المعادلة الأصلية:</div>
+            <div class="math-block">
+              y_p′  = 2Ae²ˣ − 2Be⁻²ˣ<br>
+              y_p″  = 4Ae²ˣ + 4Be⁻²ˣ<br><br>
+              y_p″ − 9y_p = (4A − 9A)e²ˣ + (4B − 9B)e⁻²ˣ<br>
+                          = −5Ae²ˣ − 5Be⁻²ˣ  = 2e²ˣ + 2e⁻²ˣ
+            </div>
+            <div class="step-text">مقارنة المعاملات:</div>
+            <div class="math-block">
+              −5A = 2  →  A = −2/5<br>
+              −5B = 2  →  B = −2/5
+            </div>
+            <div class="math-block">
+              y_p = −(2/5)e²ˣ − (2/5)e⁻²ˣ<br>
+                  = −(4/5) · (e²ˣ + e⁻²ˣ)/2<br>
+                  = −(4/5) cosh 2x
+            </div>
+            <div class="src">Lec 10 Part 1 – جدول Undetermined Coefficients (حالة eᵃˣ)</div>
+          </div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">✔ الحل العام النهائي</div>
+          <div class="math-block">y = y_c + y_p = C₁e³ˣ + C₂e⁻³ˣ − (4/5) cosh 2x</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Q A.2 ─────────────────────────────────── -->
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">2</div>
+        <div>
+          <div class="q-label">نص السؤال</div>
+          <div class="q-equation">(1/4)y″ + y′ + y = x² − 2x</div>
+        </div>
+      </div>
+      <div class="q-body">
+
+        <div class="step">
+          <div class="step-dot">①</div>
+          <div class="step-content">
+            <div class="step-title">تبسيط المعادلة</div>
+            <div class="step-text">نضرب الطرفين في 4 للتخلص من الكسر:</div>
+            <div class="math-block">y″ + 4y′ + 4y = 4x² − 8x</div>
+            <div class="src">Lec 9 – 2nd Order ODE، أسلوب التبسيط</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">②</div>
+          <div class="step-content">
+            <div class="step-title">المعادلة المميزة → y<sub>c</sub></div>
+            <div class="math-block">
+              m² + 4m + 4 = 0<br>
+              (m + 2)² = 0<br>
+              m₁ = m₂ = −2   ← جذران حقيقيان متساويان (repeated root)
+            </div>
+            <div class="step-text">الحل التكميلي (حسب الجدول: جذران متساويان → y<sub>c</sub> = (C₁ + C₂x)eᵐˣ):</div>
+            <div class="math-block">y_c = (C₁ + C₂x)e⁻²ˣ</div>
+            <div class="src">Lec 9 – حالة m₁ = m₂ (repeated root)</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">③</div>
+          <div class="step-content">
+            <div class="step-title">الحل الخاص y<sub>p</sub> – f(x) كثير حدود</div>
+            <div class="step-text">f(x) = 4x² − 8x كثير حدود من الدرجة 2، وصفر ليس جذراً للمعادلة المميزة، لذا من الجدول:</div>
+            <div class="math-block">y_p = Ax² + Bx + C</div>
+            <div class="step-text">نشتق ونعوض:</div>
+            <div class="math-block">
+              y_p′  = 2Ax + B<br>
+              y_p″  = 2A<br><br>
+              y_p″ + 4y_p′ + 4y_p<br>
+              = 2A + 4(2Ax + B) + 4(Ax² + Bx + C)<br>
+              = 4Ax² + (8A + 4B)x + (2A + 4B + 4C)<br>
+              = 4x² − 8x + 0
+            </div>
+            <div class="step-text">مقارنة المعاملات حدًّا بحد:</div>
+            <div class="math-block">
+              x² :   4A = 4          →  A = 1<br>
+              x¹ :   8A + 4B = −8    →  8 + 4B = −8  →  B = −4<br>
+              x⁰ :   2A + 4B + 4C = 0 →  2 − 16 + 4C = 0  →  C = 7/2
+            </div>
+            <div class="math-block">y_p = x² − 4x + 7/2</div>
+            <div class="src">Lec 10 Part 1 – جدول Undetermined Coefficients (حالة Polynomial xⁿ)</div>
+          </div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">✔ الحل العام النهائي</div>
+          <div class="math-block">y = (C₁ + C₂x)e⁻²ˣ + x² − 4x + 7/2</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Q A.3 ─────────────────────────────────── -->
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">3</div>
+        <div>
+          <div class="q-label">نص السؤال</div>
+          <div class="q-equation">dy/dx = xy³ / √(1 + x²)</div>
+        </div>
+      </div>
+      <div class="q-body">
+
+        <div class="step">
+          <div class="step-dot">①</div>
+          <div class="step-content">
+            <div class="step-title">نوع المعادلة – Separable Equation</div>
+            <div class="step-text">
+              يمكن كتابة المعادلة على الصورة dy/y³ = x dx/√(1+x²)
+              أي f(y)·g(x) → معادلة قابلة للفصل.
+            </div>
+            <div class="src">Lec 8 – قسم ① Separable Equations</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">②</div>
+          <div class="step-content">
+            <div class="step-title">فصل المتغيرات</div>
+            <div class="math-block">
+              dy/dx = x · y³ / √(1+x²)<br><br>
+              ⟹  y⁻³ dy = x / √(1+x²) · dx
+            </div>
+            <div class="src">Lec 8 – Separation of Variables: dy/G(y) = F(x)dx</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">③</div>
+          <div class="step-content">
+            <div class="step-title">تكامل الطرفين</div>
+            <div class="step-text">الطرف الأيسر:</div>
+            <div class="math-block">
+              ∫ y⁻³ dy = y⁻²/(-2) = −1/(2y²)
+            </div>
+            <div class="step-text">الطرف الأيمن (بالتعويض: u = 1+x², du = 2x dx):</div>
+            <div class="math-block">
+              ∫ x/√(1+x²) dx = (1/2) ∫ u⁻¹/² · du<br>
+                             = (1/2) · 2√u = √(1+x²)
+            </div>
+            <div class="math-block">∴   −1/(2y²) = √(1+x²) + C</div>
+            <div class="src">Lec 8 – خطوة التكامل في Separable Equations</div>
+          </div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">✔ الحل العام النهائي</div>
+          <div class="math-block">−1/(2y²) = √(1+x²) + C</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Q A.4 ─────────────────────────────────── -->
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">4</div>
+        <div>
+          <div class="q-label">نص السؤال</div>
+          <div class="q-equation">(cot x − cos x · cos y) dx + sin x · sin y dy = 0</div>
+        </div>
+      </div>
+      <div class="q-body">
+
+        <div class="step">
+          <div class="step-dot">①</div>
+          <div class="step-content">
+            <div class="step-title">التعرف على النوع – Exact Equation</div>
+            <div class="step-text">المعادلة على صورة M dx + N dy = 0 حيث:</div>
+            <div class="math-block">
+              M = cot x − cos x · cos y<br>
+              N = sin x · sin y
+            </div>
+            <div class="step-text">اختبار الدقة (∂M/∂y = ∂N/∂x):</div>
+            <div class="math-block">
+              ∂M/∂y = sin x · sin y<br>
+              ∂N/∂x = cos x · sin y<br><br>
+              ⚠  ∂M/∂y ≠ ∂N/∂x → المعادلة <strong>ليست دقيقة</strong>!
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">②</div>
+          <div class="step-content">
+            <div class="step-title">إعادة الفحص بعناية</div>
+            <div class="step-text">
+              لنعد قراءة المعادلة: M dx + N dy = 0<br>
+              M = cot x − cos x cos y،  N = sin x sin y
+            </div>
+            <div class="math-block">
+              ∂M/∂y = ∂/∂y (cot x − cos x · cos y)<br>
+                    = 0 + cos x · sin y  = cos x sin y<br><br>
+              ∂N/∂x = ∂/∂x (sin x · sin y)<br>
+                    = cos x · sin y
+            </div>
+            <div class="math-block">∴  ∂M/∂y = ∂N/∂x = cos x · sin y  ✓  المعادلة دقيقة (Exact)</div>
+            <div class="src">Lec 9 – قسم ⑤ Exact Equation: شرط ∂M/∂y = ∂N/∂x</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">③</div>
+          <div class="step-content">
+            <div class="step-title">إيجاد الدالة F(x,y)</div>
+            <div class="step-text">نتكامل M بالنسبة لـ x (مع اعتبار y ثابتاً):</div>
+            <div class="math-block">
+              F = ∫ M dx = ∫ (cot x − cos x cos y) dx<br>
+                = ln|sin x| − sin x cos y + h(y)
+            </div>
+            <div class="src">Lec 9 – خطوة ∫M dx في Exact Equations</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">④</div>
+          <div class="step-content">
+            <div class="step-title">تحديد h(y)</div>
+            <div class="step-text">نشتق F بالنسبة لـ y ونساويها بـ N:</div>
+            <div class="math-block">
+              ∂F/∂y = sin x · sin y + h′(y)  =  N = sin x · sin y<br>
+              ⟹  h′(y) = 0  →  h(y) = constant
+            </div>
+          </div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">✔ الحل العام النهائي</div>
+          <div class="math-block">ln|sin x| − sin x · cos y = C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       PART B
+  ═══════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag red">(B)</div>
+      <div class="section-line"></div>
+      <div class="section-title">إيجاد صورة الحل الخاص – بدون تقييم المعاملات</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">B</div>
+        <div>
+          <div class="q-label">نص السؤال</div>
+          <div class="q-equation">y″ − 10y′ + 25y = e⁵ˣ + x² + x − 2cos²x</div>
+          <div class="q-label" style="margin-top:6px; color:#aac;">Find the particular solution <em>without evaluated the coefficients</em></div>
+        </div>
+      </div>
+      <div class="q-body">
+
+        <div class="step">
+          <div class="step-dot">①</div>
+          <div class="step-content">
+            <div class="step-title">الحل التكميلي y<sub>c</sub></div>
+            <div class="math-block">
+              م. مميزة:  m² − 10m + 25 = 0<br>
+              (m − 5)² = 0<br>
+              m₁ = m₂ = 5   ← جذر حقيقي مكرر بمضاعفة s = 2
+            </div>
+            <div class="math-block">y_c = (C₁ + C₂x) e⁵ˣ</div>
+            <div class="src">Lec 9 – 2nd Order ODE: حالة repeated root → y_c = (C₁+C₂x)eᵐˣ</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">②</div>
+          <div class="step-content">
+            <div class="step-title">تبسيط الطرف الأيمن g(x)</div>
+            <div class="step-text">نستخدم الهوية المثلثية: 2cos²x = 1 + cos 2x</div>
+            <div class="math-block">
+              g(x) = e⁵ˣ + x² + x − 2cos²x<br>
+                   = e⁵ˣ + x² + x − (1 + cos 2x)<br>
+                   = e⁵ˣ + x² + x − 1 − cos 2x
+            </div>
+            <div class="step-text">نقسّم g(x) إلى مكوناتها للتطبيق على الجدول:</div>
+            <div class="math-block">
+              g₁(x) = e⁵ˣ<br>
+              g₂(x) = x² + x − 1  (كثير حدود درجة 2)<br>
+              g₃(x) = −cos 2x
+            </div>
+            <div class="src">Lec 10 Part 1 – جدول Undetermined Coefficients (Rule/Form)</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">③</div>
+          <div class="step-content">
+            <div class="step-title">تطبيق الجدول على كل مكوّن</div>
+
+            <table class="form-table">
+              <thead>
+                <tr>
+                  <th>المكوّن g(x)</th>
+                  <th>هل α جذر للم. المميزة؟</th>
+                  <th>مضاعفة الجذر s</th>
+                  <th>صورة y_p (بدون تقييم المعاملات)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="active">
+                  <td>e⁵ˣ → α=5</td>
+                  <td>نعم، m=5 مكرر مرتين</td>
+                  <td>s = 2</td>
+                  <td><strong>A x² e⁵ˣ</strong></td>
+                </tr>
+                <tr>
+                  <td>x² + x − 1 → α=0</td>
+                  <td>لا، 0 ليس جذراً</td>
+                  <td>s = 0</td>
+                  <td><strong>Bx² + Cx + D</strong></td>
+                </tr>
+                <tr>
+                  <td>−cos 2x → α=±2i</td>
+                  <td>لا، ±2i ليسا جذرين</td>
+                  <td>s = 0</td>
+                  <td><strong>E cos 2x + F sin 2x</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="note">
+              لأن e⁵ˣ وجذر m=5 له مضاعفة s=2 في y_c، نضرب الصورة الأصلية (Ae⁵ˣ) في xˢ = x².
+              هذه هي القاعدة التي شرحها الدكتور في المحاضرة عند وجود تكرار.
+            </div>
+            <div class="src">Lec 10 Part 1 – Rule: إذا كان α جذراً بمضاعفة s، اضرب في xˢ</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-dot">④</div>
+          <div class="step-content">
+            <div class="step-title">صورة الحل الخاص الكاملة</div>
+            <div class="math-block">
+              y_p = Ax²e⁵ˣ + Bx² + Cx + D + E cos 2x + F sin 2x
+            </div>
+            <div class="step-text">حيث A، B، C، D، E، F معاملات مجهولة (لا يُطلب تقييمها).</div>
+          </div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">✔ صورة الحل الخاص (بدون تقييم المعاملات)</div>
+          <div class="math-block">
+            y_p = Ax²e⁵ˣ + Bx² + Cx + D + E cos 2x + F sin 2x
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="step">
+          <div class="step-dot">⑤</div>
+          <div class="step-content">
+            <div class="step-title">الحل العام (الصورة الكاملة)</div>
+            <div class="math-block">
+              y = y_c + y_p<br><br>
+              y = (C₁ + C₂x)e⁵ˣ + Ax²e⁵ˣ + Bx² + Cx + D + E cos 2x + F sin 2x
+            </div>
+            <div class="src">Lec 10 Part 1 – y = y_c + y_p (General Solution)</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div style="margin-bottom:8px; color: var(--gold); font-weight:700; font-size:15px;">ملخص المصادر المستخدمة</div>
+    <div style="font-size:13px; color:#555; line-height:2.2;">
+      📗 <strong>Lec 8</strong>: المعادلات القابلة للفصل (Separable) | المعادلات المتجانسة (Homogeneous)<br>
+      📘 <strong>Lec 9</strong>: المعادلات الدقيقة (Exact) | المعادلات التفاضلية من الرتبة الثانية – الحل التكميلي<br>
+      📙 <strong>Lec 10 Part 1</strong>: طريقة المعاملات غير المحددة – الجدول (Undetermined Coefficients)<br>
+      📕 <strong>Lec 10 Part 2</strong>: طريقة تغيير المعاملات (Variation of Parameters) – للرجوع إليها
+    </div>
+    <div style="margin-top:18px; font-size:12px; color:#aaa;">
+      جميع الخطوات مبنية حصراً على طرق الدكتور في المحاضرات المرفوعة.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
